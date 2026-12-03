@@ -1,4 +1,11 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'node:url';
+
+// .env always wins over variables already exported in the shell
+dotenv.config({
+  path: fileURLToPath(new URL('../.env', import.meta.url)),
+  override: true,
+});
 import jsforce from 'jsforce';
 
 const instanceUrl = process.env.SALESFORCE_INSTANCE_URL;
